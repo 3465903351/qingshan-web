@@ -9,6 +9,11 @@ services:
   - type: web
     name: qingshan-portfolio
     runtime: node
+    services:
+  - type: web
+    name: qingshan-portfolio
+    runtime: node
+    rootDir: qingshan-portfolio
     plan: free
     region: singapore # 需與資料庫同區域，才能使用內部連線
     buildCommand: npm install && npx prisma generate && npx prisma migrate deploy && npm run build
