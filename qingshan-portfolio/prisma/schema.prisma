@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SiteConfig {
+  id               Int    @id @default(1)
+  siteName         String
+  heroEyebrow      String
+  heroTitle        String
+  heroSubtitle     String
+  heroTagline      String
+  ctaPrimaryText   String
+  ctaSecondaryText String
+  resumePdfUrl     String @default("")
+  whyCompany       String @default("")
+  seoDescription   String @default("")
+  ogImageUrl       String @default("")
+  privacyNotice    String @default("")
+}
+
+model About {
+  id         Int    @id @default(1)
+  bio        String
+  education  Json   @default("[]")
+  experience Json   @default("[]")
+}
+
+model Work {
+  id          Int     @id @default(autoincrement())
+  title       String
+  category    String
+  summary     String
+  description String  @default("")
+  imageUrl    String  @default("")
+  externalUrl String  @default("")
+  featured    Boolean @default(false)
+  sortOrder   Int     @default(0)
+
+  @@index([category])
+}
+
+model SkillCategory {
+  id        Int     @id @default(autoincrement())
+  name      String
+  sortOrder Int     @default(0)
+  skills    Skill[]
+}
+
+model Skill {
+  id         Int           @id @default(autoincrement())
+  categoryId Int
+  name       String
+  level      String        @default("")
+  evidence   String        @default("")
+  sortOrder  Int           @default(0)
+  category   SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([categoryId])
+}
+
+model Certification {
+  id        Int    @id @default(autoincrement())
+  name      String
+  issuer    String @default("")
+  year      String @default("")
+  type      String
+  note      String @default("")
+  sortOrder Int    @default(0)
+}
+
+model ContactInfo {
+  id       Int    @id @default(1)
+  email    String @default("")
+  phone    String @default("")
+  location String @default("")
+  website  String @default("")
+  linkedin String @default("")
+  github   String @default("")
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  content   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+
+  @@index([createdAt])
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
